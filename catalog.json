@@ -1,0 +1,81 @@
+[
+  {
+    "id": "JianDu2D",
+    "title": "剑渡 · 云海劫",
+    "aliases": "剑渡云海劫 沈砚 小满 修仙 俯视 剑渡",
+    "genre": "仙侠动作",
+    "mode": "单人",
+    "description": "莲灯渡的人都说，沈家从来没有女儿。只有沈砚还记得，金铃响两声，就得去接小满。",
+    "cover": "jiandu",
+    "feature": "jiandu-wide",
+    "trailer": "trailer.mp4",
+    "controls": "WASD 移动，J 连斩，K 云步，U 化劲，L 飞剑，E 交互。可在标题页查看「入门剑诀」。"
+  },
+  {
+    "id": "EmberTideGodot",
+    "title": "余烬之潮",
+    "aliases": "Ember Tide 餘燼之潮",
+    "genre": "动作生存",
+    "mode": "单人",
+    "edition": "试玩版",
+    "description": "选择一位英雄，迎战十分钟的怪潮。在幽暗森林与星界回廊中组合武器，打出自己的流派。",
+    "cover": "ember",
+    "feature": "ember-wide",
+    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。",
+    "desktopOnly": true
+  },
+  {
+    "id": "CanjieWendaoGodot",
+    "title": "残界问道",
+    "aliases": "殘界問道",
+    "genre": "开放世界",
+    "mode": "单人",
+    "description": "在残破的仙侠世界采药、结庐与修行。入夜前点起营火，攒下渡劫的最后一味灵药。",
+    "cover": "canjie",
+    "feature": "canjie",
+    "controls": "WASD 或方向键移动，左键采集或攻击，右键剑气，空格互动，Z 打坐，M 地图。"
+  },
+  {
+    "id": "LingrenDuijue",
+    "title": "灵刃对决",
+    "aliases": "靈刃對決 Spirit Blade Clash",
+    "genre": "动作格斗",
+    "mode": "1–2 人",
+    "description": "选定主将和援护，用冲刺接上浮空连段。挑战电脑，或与身边的对手同屏切磋。",
+    "cover": "lingren",
+    "feature": "lingren",
+    "controls": "一号玩家用 WASD 和 J K L U I O，二号玩家用方向键和 1–6，依次为攻、跳、冲、技、奥义、援护。"
+  },
+  {
+    "id": "ShuangLing",
+    "title": "双灵秘境",
+    "aliases": "雙靈秘境",
+    "genre": "合作解谜",
+    "mode": "同屏协作",
+    "description": "让烬与漪踩下机关，各自穿过熔岩和清泉，抵达两扇对应的出口。",
+    "cover": "shuang",
+    "controls": "用 ← → ↑ 操控烬，A D W 操控漪。R 重试，回车进入下一关，Esc 退出。"
+  },
+  {
+    "id": "AntouXiuxian",
+    "title": "案头修仙",
+    "aliases": "案頭修仙",
+    "genre": "桌面放置",
+    "mode": "单人",
+    "description": "让小修士坐在桌面一角，慢慢积攒灵气。修为圆满时，点一下就能尝试突破。",
+    "cover": "antou",
+    "controls": "修为圆满时，点击面板、按空格或回车突破。Windows 版可在桌面挂机。"
+  },
+  {
+    "id": "EmberTideGodot-sucai",
+    "title": "余烬之潮",
+    "aliases": "Ember Tide 餘燼之潮 素材版",
+    "genre": "动作生存",
+    "mode": "单人",
+    "edition": "素材版",
+    "description": "体验素材分支里的七个关卡，在不同敌群中搭配英雄、武器和进化路线。",
+    "cover": "sucai",
+    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。",
+    "desktopOnly": true
+  }
+]

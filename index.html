@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13151a">
+  <meta name="description" content="在线玩《剑渡 · 云海劫》《余烬之潮》等七款 Godot 游戏。无需注册，打开浏览器即可开始。">
+  <meta property="og:title" content="游匣 · Godot Arcade">
+  <meta property="og:description" content="循着两声金铃，去莲灯渡赴一场约。在线游玩剑渡 · 云海劫和更多游戏。">
+  <meta property="og:image" content="https://geifou9-dotcom.github.io/youxia-play/covers/jiandu-wide.webp">
+  <title>游匣 · Godot Arcade</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-mode="online">
+  <svg class="symbols" aria-hidden="true" width="0" height="0">
+    <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-3-3 2-2a4.5 4.5 0 0 1 6.4 6.4L17 14a4.5 4.5 0 0 1-6.3 0M12 18l-2 2a4.5 4.5 0 0 1-6.4-6.4L7 10a4.5 4.5 0 0 1 6.3 0"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="film" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9v6l5-3z"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+  </svg>
+  <a class="skip" href="#library">跳到游戏库</a>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./" aria-label="游匣首页">
+        <span class="brand-icon" aria-hidden="true"><i></i></span>
+        <span class="wordmark">游匣<span lang="en">Godot Arcade</span></span>
+      </a>
+      <div class="actions">
+        <button class="subtle share" title="复制游戏库链接"><svg><use href="#link"/></svg><span>分享游戏库</span></button>
+        <a href="https://github.com/geifou9-dotcom/youxia-play/releases/latest/download/GodotArcade-Windows-x64.zip" class="subtle download"><svg><use href="#download"/></svg>Windows <span>版</span></a>
+        <span id="engine" class="engine" role="status"><i></i><span>正在连接本机</span></span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="feature" aria-label="精选游戏" hidden>
+      <img id="hero-art" class="hero-art" alt="">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="spark" aria-hidden="true">✦</span> 精选游戏</span>
+        <h1 id="hero-name"></h1>
+        <div id="hero-meta" class="hero-meta"></div>
+        <p id="hero-description"></p>
+        <div class="actions">
+          <button type="button" class="hero-launch launch"><span class="play"></span><span class="caption">启动游戏</span></button>
+          <button class="subtle" id="preview"><svg><use href="#film"/></svg>实机预览</button>
+          <button class="subtle share" id="share-game" aria-label="复制此游戏链接"><svg><use href="#link"/></svg></button>
+        </div>
+      </div>
+      <div class="pager" aria-label="切换精选游戏">
+        <button id="prev" aria-label="上一个精选游戏"><i class="chev left"></i></button>
+        <span id="page"></span>
+        <button id="next" aria-label="下一个精选游戏"><i class="chev"></i></button>
+      </div>
+    </section>
+    <section id="library" aria-labelledby="library-title">
+      <div class="bar">
+        <h2 id="library-title">游戏库 <span class="count" id="count"></span></h2>
+        <label class="search"><span class="glass" aria-hidden="true"></span><input type="search" id="query" autocomplete="off" aria-label="搜索游戏名称或类型" placeholder="搜索游戏名称或类型"><kbd aria-hidden="true">/</kbd></label>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p id="empty" class="empty" role="status" hidden></p>
+    </section>
+    <noscript>请启用 JavaScript 以加载游戏库和启动游戏。</noscript>
+  </main>
+  <footer class="wrap">游匣 · Godot Arcade <span class="web-only">建议使用电脑与键盘 · 进度保存在当前浏览器</span></footer>
+  <dialog id="theater" aria-labelledby="active-name">
+    <div id="toolbar">
+      <button class="subtle" id="back"><i class="chev left"></i> 游戏库</button>
+      <strong id="active-name"></strong>
+      <button class="subtle" id="how">操作</button>
+      <button class="subtle" id="expand-game" title="全屏" aria-label="切换全屏"><svg><use href="#expand"/></svg></button>
+    </div>
+    <div id="how-to" hidden></div>
+    <div id="screen"></div>
+  </dialog>
+  <dialog id="manual"><p>复制下方链接，发给朋友</p>
+    <input readonly aria-label="分享链接"><form method="dialog"><button class="subtle">完成</button></form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <template id="card">
+    <article class="card">
+      <div class="image">
+        <button class="art-link"><img class="cover" alt="" loading="lazy"></button>
+        <span class="edition" hidden></span>
+        <button class="subtle share"><svg><use href="#link"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-meta"></div>
+        <h3></h3>
+        <p class="desc"></p>
+        <button class="card-launch launch" type="button"><span class="play"></span><span class="caption">启动</span></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

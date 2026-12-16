@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <link rel="icon" href="icon.svg"><title>游匣</title>
+  <style>
+    * { box-sizing: border-box }
+    html,body,canvas,#loading { width:100%;height:100%;margin:0;overflow:hidden;border:0;outline:0 }
+    body { background:#0a0d13;color:#eee;font:14px "Microsoft YaHei UI",sans-serif }
+    canvas { display:block;touch-action:none }
+    #loading { position:fixed;inset:0;background:linear-gradient(#0b11199c,#0a0f19ed),var(--art,none) center/cover;display:grid;place-content:center;justify-items:center;gap:16px;padding:12px }
+    #loading[hidden] { display:none }
+    strong { font-size:clamp(20px,3vw,36px);text-shadow:0 2px 6px #0008 }
+    progress { width:min(360px,64vw);height:6px;accent-color:#d4f591 }
+    span { color:#d7dee3;text-align:center;line-height:1.65;max-width:32em }
+    button { font:inherit;border-radius:8px;padding:8px 18px;cursor:pointer;border:0;background:#d4f591;color:#16200d }
+  </style>
+  <script src="engine/index.js" defer></script>
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0"></canvas>
+  <div id="loading" role="status">
+    <strong id="title">游匣</strong>
+    <progress id="progress" max="100"></progress>
+    <span id="phase">正在准备游戏…</span>
+    <button onclick="location.reload()" hidden>重新加载</button>
+  </div>
+</body>
+</html>
