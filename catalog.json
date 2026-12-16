@@ -21,8 +21,7 @@
     "description": "选择一位英雄，迎战十分钟的怪潮。在幽暗森林与星界回廊中组合武器，打出自己的流派。",
     "cover": "ember",
     "feature": "ember-wide",
-    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。",
-    "desktopOnly": true
+    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。"
   },
   {
     "id": "CanjieWendaoGodot",
@@ -75,7 +74,6 @@
     "edition": "素材版",
     "description": "体验素材分支里的七个关卡，在不同敌群中搭配英雄、武器和进化路线。",
     "cover": "sucai",
-    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。",
-    "desktopOnly": true
+    "controls": "WASD、方向键或触屏拖动，自动攻击。1–4 升级，R 重抽，P 暂停。"
   }
 ]

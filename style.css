@@ -113,7 +113,7 @@ body[data-mode="online"] #engine,body[data-mode="local"] .web-only,body[data-mod
 .download { background:#23272e; gap:4px }
 .download svg { margin-right:4px }
 .top .actions { gap:16px }
-.hero[data-id="JianDu2D"] .hero-art { object-position:50% 65% }
+.hero[data-id="JianDu2D"] .hero-art { object-position:50% 48% }
 .hero[data-id="JianDu2D"] h1 { font-family:"STKaiti","KaiTi","Songti SC","SimSun",serif; letter-spacing:.025em; font-weight:800; color:#fff6e2 }
 .hero[data-id="JianDu2D"] .hero-shade { background:linear-gradient(90deg,#091722f7 2%,#111f2bdb 23%,#101d29a0 38%,transparent 65%),linear-gradient(0deg,#0e192a82,transparent 29%) }
 .hero-copy .actions > * { height:44px }
@@ -127,6 +127,7 @@ body[data-mode="online"] #engine,body[data-mode="local"] .web-only,body[data-mod
 .image .share:hover { color:var(--accent) }
 .image .share svg { width:16px; height:16px }
 .edition { pointer-events:none }
+.invite { color:var(--accent);text-underline-offset:4px }
 footer.wrap { padding:24px 0 36px; font-size:12px;color:#aab2bb;border-top:1px solid #2b3037;display:flex;justify-content:space-between;gap:10px; flex-wrap:wrap }
 body.watching { overflow:hidden }
 dialog { background:#15181f; border:1px solid #343943; border-radius:14px; color:var(--ink) }

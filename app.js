@@ -40,7 +40,7 @@ function updateButton(button) {
   const game = catalog.find(item => item.id === id);
   if (!game) return;
   if (online) {
-    const label = game.desktopOnly ? "下载合集" : button.classList.contains("hero-launch") ? "在线玩" : "开玩";
+    const label = button.classList.contains("hero-launch") ? "在线玩" : "开玩";
     $(".caption", button).textContent = label;
     button.setAttribute("aria-label", label + " · " + fullName(game));
     return;
@@ -90,7 +90,7 @@ async function refreshStatus() {
 }
 
 async function launch(id) {
-  if (online && catalog.find(g=>g.id===id)?.desktopOnly) return $(".download").click(); if (online) return openGame(catalog.find(item => item.id === id));
+  if (online) return openGame(catalog.find(item => item.id === id));
   if (pending.has(id)) return;
   if (!status) {
     await refreshStatus();
@@ -236,7 +236,7 @@ function openGame(game, preview = false) {
   } else {
     medium.title = fullName(game);
     medium.allow = "autoplay; fullscreen; gamepad";
-    medium.src = "player.html?game=" + encodeURIComponent(game.id);
+    medium.src = "player.html?v=11&game=" + encodeURIComponent(game.id);
   }
   screenArea.replaceChildren(medium);
   document.body.classList.add("watching");
@@ -285,7 +285,7 @@ document.addEventListener("keydown", event => {
 
 async function start() {
   try {
-    const response = await fetch("catalog.json");
+    const response = await fetch("catalog.json", {cache: "no-cache"});
     if (!response.ok) throw new Error();
     catalog = await response.json();
     featured = catalog;
