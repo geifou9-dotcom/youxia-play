@@ -80,6 +80,14 @@ async function boot() {
   if (!game || !packs.games[id]) return fail("未找到这个游戏，请返回游戏库刷新。");
   document.title = document.querySelector("#title").textContent = game.title;
   if (game.controls) {
+    const controls = document.querySelector("#controls");
+    controls.querySelector("div").textContent = game.controls;
+    window.addEventListener("keydown", event => {
+      if (!ready || event.key !== "F1" || event.altKey || event.ctrlKey || event.metaKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (!event.repeat) controls.hidden = !controls.hidden;
+    }, true);
     const guide = document.querySelector("#guide");
     guide.textContent = game.controls + "　游戏中按 F1 查看操作。";
     guide.hidden = false;
