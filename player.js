@@ -83,10 +83,13 @@ async function boot() {
     const controls = document.querySelector("#controls");
     controls.querySelector("div").textContent = game.controls;
     window.addEventListener("keydown", event => {
-      if (!ready || event.key !== "F1" || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (!ready || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== "F1" && (event.key !== "Escape" || controls.hidden)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
-      if (!event.repeat) controls.hidden = !controls.hidden;
+      if (event.repeat) return;
+      controls.hidden = !controls.hidden;
+      if (controls.hidden) canvas.focus({preventScroll:true});
     }, true);
     const guide = document.querySelector("#guide");
     guide.textContent = game.controls + "　游戏中按 F1 查看操作。";
