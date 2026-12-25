@@ -79,6 +79,11 @@ async function boot() {
   const game = games.find(g => g.id === id);
   if (!game || !packs.games[id]) return fail("未找到这个游戏，请返回游戏库刷新。");
   document.title = document.querySelector("#title").textContent = game.title;
+  if (game.controls) {
+    const guide = document.querySelector("#guide");
+    guide.textContent = game.controls + "　游戏中按 F1 查看操作。";
+    guide.hidden = false;
+  }
   loading.style.setProperty("--art", "url(covers/" + (game.feature || game.cover) + ".webp)");
   if (!window.DecompressionStream || !window.WebAssembly || !crypto.subtle || !window.Engine ||
       !document.createElement("canvas").getContext("webgl2")) {
