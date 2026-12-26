@@ -148,7 +148,7 @@ window.addEventListener("message", event => {
 
 async function boot() {
   const id = new URLSearchParams(location.search).get("game");
-  const [games, packs] = await Promise.all(["catalog.json", "packs.json"].map(async url => {
+  const [games, packs] = await Promise.all(["catalog.json", "packs.json?v=13"].map(async url => {
     const resp = await fetch(url, {cache:"default"});
     if (!resp.ok) throw Error("HTTP " + resp.status);
     return resp.json();
