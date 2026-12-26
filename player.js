@@ -24,7 +24,6 @@ const cachePromise = (async () => {
 })();
 const altBase = "https://raw.githubusercontent.com/geifou9-dotcom/youxia-play/main/";
 const blockSize = 4194304;
-let preferAlternate = false;
 let hits = 0;
 async function valid(bytes, hash, size) {
   if (bytes.byteLength !== size) return false;
@@ -83,14 +82,12 @@ async function getPart(hash, size) {
     } catch { /* Fall back to network. */ }
   }
   let error;
-  const firstAlt = preferAlternate && location.hostname === "geifou9-dotcom.github.io";
   const canSwitch = location.hostname === "geifou9-dotcom.github.io";
   for (let attempt = 0; attempt < 3; attempt++) {
-    const alternate = canSwitch && (attempt === 1 ? !firstAlt : firstAlt);
+    const alternate = canSwitch && attempt === 1;
     try {
       const bytes = await download((alternate ? altBase : "") + path, size, attempt);
       if (!await valid(bytes, hash, size)) throw Error("Invalid game file");
-      if (attempt) preferAlternate = alternate;
       if (cache) cache.put(path, new Response(bytes)).catch(() => {});
       return bytes;
     } catch (err) {

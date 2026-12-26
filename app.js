@@ -236,7 +236,7 @@ function openGame(game, preview = false) {
   } else {
     medium.title = fullName(game);
     medium.allow = "autoplay; fullscreen; gamepad";
-    medium.src = "player.html?v=13&game=" + encodeURIComponent(game.id);
+    medium.src = "player.html?v=14&game=" + encodeURIComponent(game.id);
   }
   screenArea.replaceChildren(medium);
   document.body.classList.add("watching");
